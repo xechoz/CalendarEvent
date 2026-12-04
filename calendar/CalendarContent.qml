@@ -1,6 +1,6 @@
 import QtQuick
-import Quickshell
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 import "Holidays.js" as Holidays
@@ -39,7 +39,7 @@ Item {
   readonly property color holidayRed: "#e5484d"
   readonly property color holidayBlue: "#7aa2f7"
 
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property string fontFamily: Style.font.family
 
   signal todayRequested()
@@ -138,7 +138,7 @@ Item {
           anchors.baseline: heroDate.baseline
           text: "󰃭"
           color: heroMouse.containsMouse
-            ? Style.hoverStateColor(root.foreground, Color.accent)
+            ? Style.hoverStateColor(root.foreground, Commons.Color.accent)
             : root.foreground
           font.family: root.fontFamily
           font.pixelSize: 48
@@ -150,7 +150,7 @@ Item {
           anchors.verticalCenter: parent.verticalCenter
           text: I18n.formatDate(root.today, "MMMM d")
           color: heroMouse.containsMouse
-            ? Style.hoverStateColor(root.foreground, Color.accent)
+            ? Style.hoverStateColor(root.foreground, Commons.Color.accent)
             : root.foreground
           font.family: root.fontFamily
           font.pixelSize: 52
@@ -287,7 +287,7 @@ Item {
             width: Math.round(parent.width * root.yearDone)
             height: parent.height
             radius: parent.radius
-            color: Style.selectedStateColor(root.foreground, Color.accent)
+            color: Style.selectedStateColor(root.foreground, Commons.Color.accent)
 
             Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
           }
@@ -343,7 +343,7 @@ Item {
             width: Math.round(parent.width * root.lifeDone)
             height: parent.height
             radius: parent.radius
-            color: Style.selectedStateColor(root.foreground, Color.accent)
+            color: Style.selectedStateColor(root.foreground, Commons.Color.accent)
 
             Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
           }
@@ -395,14 +395,14 @@ Item {
             height: Style.space(16)
             radius: Style.cornerRadius
             color: weekStartMouse.containsMouse
-              ? Style.hoverFillFor(root.foreground, Color.accent)
+              ? Style.hoverFillFor(root.foreground, Commons.Color.accent)
               : "transparent"
 
             Text {
               anchors.centerIn: parent
               text: "W"
               color: weekStartMouse.containsMouse
-                ? Style.hoverStateColor(root.foreground, Color.accent)
+                ? Style.hoverStateColor(root.foreground, Commons.Color.accent)
                 : Qt.darker(root.foreground, 1.9)
               font.family: root.fontFamily
               font.pixelSize: Style.font.caption
@@ -482,7 +482,7 @@ Item {
                 cellWidth: root.cellWidth
                 cellHeight: root.cellHeight
                 fg: root.foreground
-                accent: Color.accent
+                accent: Commons.Color.accent
                 fam: root.fontFamily
                 selected: root.selectedKey === modelData.key
                 dots: root.dotsFor(modelData.key)
@@ -584,8 +584,8 @@ Item {
 
     property var cellData: null
     property bool selected: false
-    property color fg: Color.foreground
-    property color accent: Color.accent
+    property color fg: Commons.Color.foreground
+    property color accent: Commons.Color.accent
     property string fam: Style.font.family
     property real cellWidth: 0
     property real cellHeight: 0

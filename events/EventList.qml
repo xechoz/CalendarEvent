@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../i18n"
 
@@ -10,8 +11,8 @@ Item {
   id: root
 
   property var occurrences: []
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property color dotRed: "#e0744e"
   property color dotGreen: "#7aa2f7"
   property string fontFamily: Style.font.family
@@ -202,7 +203,7 @@ Item {
       iconText: "\uDB80\uDD56"            // md-close
       tooltipText: I18n.tr("delete_row_tooltip")
       foreground: root.foreground
-      hoverColor: Qt.darker(Color.urgent, 1.2)
+      hoverColor: Qt.darker(Commons.Color.urgent, 1.2)
       fontFamily: root.fontFamily
       onHovered: function(h) {
         hideTimer.stop()

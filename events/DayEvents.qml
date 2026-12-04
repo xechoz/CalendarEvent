@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QC
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "EventsModel.js" as EM
 import "../calendar/Holidays.js" as Holidays
@@ -14,8 +15,8 @@ Item {
 
   property var store: null
   property string dateKey: ""
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property color dotRed: "#e0744e"
   property color dotGreen: "#7aa2f7"
   property string fontFamily: Style.font.family
@@ -25,7 +26,7 @@ Item {
   property var holidayTable: ({})
 
   readonly property color dim: Qt.darker(foreground, 1.5)
-  readonly property color urgentColor: Qt.darker(Color.urgent, 1.15)
+  readonly property color urgentColor: Qt.darker(Commons.Color.urgent, 1.15)
   readonly property real gap: Style.space(6)
 
   readonly property bool panelKeyBlocked:
@@ -292,7 +293,7 @@ Item {
       width: parent.width
       height: visible ? Style.space(26) : 0
       radius: Style.cornerRadius
-      color: Util.alpha(Color.urgent, 0.10)
+      color: Util.alpha(Commons.Color.urgent, 0.10)
 
       Text {
         anchors.left: parent.left

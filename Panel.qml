@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "events/EventsModel.js" as EM
@@ -50,7 +51,7 @@ Panel {
     if (root.holidaysOn) holidayStore.ensureYear(root.viewYear)
   }
 
-  // ---- Today. SystemClock 跨午夜保持诚实,无需重开面板即可滚动高亮。
+  // ---- Today. WallClock 跨午夜保持诚实,无需重开面板即可滚动高亮。
   property date today: new Date()
   readonly property string todayKey: Model.keyForDate(today)
 
@@ -121,7 +122,7 @@ Panel {
 
   readonly property var weeks: Model.monthGrid(viewYear, viewMonth, weekStart, todayKey)
 
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
 
   // 周起始/生卒配置等经 shell.json 内联条目写入;条目 id 可能因克隆/改名
@@ -182,6 +183,11 @@ Panel {
     root.today = new Date()
     root.goToToday()
     store.refresh()
+  }
+
+  // 睡眠唤醒后日历自身时钟的追赶(保持浏览中的月份,仅更新 today)。
+  function resync() {
+    clock.resync()
   }
 
   // ------------------------------------------------------------ 选日
@@ -292,9 +298,8 @@ Panel {
 
 
 
-  SystemClock {
+  WallClock {
     id: clock
-    precision: SystemClock.Minutes
     onDateChanged: {
       if (Model.keyForDate(clock.date) === String(root.todayKey)) return
       var followToday = root.viewingCurrentMonth
@@ -367,8 +372,8 @@ component DangerBtn: Item {
 
   property string text: ""
   property string iconText: ""
-  property color fill: Qt.darker(Color.urgent, 1.15)
-  property color foreground: Color.background
+  property color fill: Qt.darker(Commons.Color.urgent, 1.15)
+  property color foreground: Commons.Color.background
   property string fontFamily: Style.font.family
   property int fontSize: Style.font.bodySmall
 
@@ -407,7 +412,7 @@ component DangerBtn: Item {
     radius: Style.cornerRadius + Style.space(2)
     color: "transparent"
     border.width: db.activeFocus ? Style.spacing.hairline * 2 : 0
-    border.color: db.activeFocus ? Color.urgent : "transparent"
+    border.color: db.activeFocus ? Commons.Color.urgent : "transparent"
   }
 
   Row {
@@ -449,7 +454,7 @@ component DangerBtn: Item {
     owner: root.barIdentity
     bar: root.bar
     open: root.opened
-    centerOnBar: true
+    centerOnBar: false
     focusTarget: keyCatcher
     contentWidth: panel.fittedContentWidth(Style.space(560))
     contentHeight: panel.fittedContentHeight(contentColumn.implicitHeight)
@@ -540,7 +545,7 @@ component DangerBtn: Item {
             holidaysOn: root.holidaysOn
             holidayTable: root.holidayTable
             foreground: root.contentForeground
-            accent: Color.accent
+            accent: Commons.Color.accent
             fontFamily: root.contentFontFamily
 
             onFormOpenChanged: {
@@ -572,7 +577,7 @@ component DangerBtn: Item {
 
       Rectangle {
         anchors.fill: parent
-        color: Util.alpha(Color.background, 0.72)
+        color: Util.alpha(Commons.Color.background, 0.72)
 
         MouseArea {
           anchors.fill: parent
@@ -586,8 +591,8 @@ component DangerBtn: Item {
         height: delLayer.multi ? Style.space(196) : Style.space(150)
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.verticalCenter: parent.verticalCenter
-        color: Color.background
-        borderSpec: Border.flat(Qt.darker(Color.urgent, 1.05), Style.normalBorderWidth)
+        color: Commons.Color.background
+        borderSpec: Border.flat(Qt.darker(Commons.Color.urgent, 1.05), Style.normalBorderWidth)
         radius: Style.cornerRadius
         padding: Style.space(16)
 
@@ -642,7 +647,7 @@ component DangerBtn: Item {
               width: (actRow.width - Style.space(16)) / 2
               text: delLayer.multi ? I18n.tr("delete_this_only") : I18n.tr("cancel")
               foreground: delLayer.multi ? root.contentForeground : Qt.darker(root.contentForeground, 1.5)
-              accent: Color.accent
+              accent: Commons.Color.accent
               fontFamily: root.contentFontFamily
               fontSize: Style.font.bodySmall
               bordered: true

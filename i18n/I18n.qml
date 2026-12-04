@@ -33,6 +33,9 @@ QtObject {
 
   readonly property var dict: ({
     zh: {
+      // ---- BarWidget ----
+      clock_toggle_format: "右键切换时间格式",
+
       // ---- Panel.qml 删除确认 ----
       delete_title: "删除「{0}」?",
       delete_all: "整条删除(含以后所有出现)",
@@ -102,6 +105,8 @@ QtObject {
       holiday_work: "班"
     },
     en: {
+      clock_toggle_format: "Right-click to cycle format",
+
       delete_title: "Delete \"{0}\"?",
       delete_all: "Delete all (incl. future occurrences)",
       delete_this_only: "Only this day",

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "EventsModel.js" as EM
 import "../i18n"
@@ -14,8 +15,8 @@ Item {
   id: root
 
   property var editing: null
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property color dotRed: "#e0744e"
   property color dotGreen: "#7aa2f7"
   property string fontFamily: Style.font.family
@@ -216,14 +217,14 @@ Item {
         radius: Style.cornerRadius
         color: "transparent"
         border.width: Style.spacing.hairline * 2
-        border.color: Color.urgent
+        border.color: Commons.Color.urgent
       }
 
       Text {
         visible: root._errField === "title" && root.fieldError !== ""
         width: parent.width
         text: root.fieldError
-        color: Qt.darker(Color.urgent, 1.2)
+        color: Qt.darker(Commons.Color.urgent, 1.2)
         font.family: root.fontFamily
         font.pixelSize: Style.font.caption
         topPadding: Style.space(2)
@@ -285,7 +286,7 @@ Item {
         radius: Style.cornerRadius
         color: "transparent"
         border.width: Style.spacing.hairline * 2
-        border.color: Color.urgent
+        border.color: Commons.Color.urgent
       }
     }
 
@@ -474,7 +475,7 @@ Item {
         visible: root.fieldError !== "" && root._errField === ""
         elide: Text.ElideRight
         text: root.fieldError
-        color: Qt.darker(Color.urgent, 1.2)
+        color: Qt.darker(Commons.Color.urgent, 1.2)
         font.family: root.fontFamily
         font.pixelSize: Style.font.caption
       }
@@ -500,7 +501,7 @@ Item {
           text: root.editing ? I18n.tr("save_changes") : I18n.tr("add")
           iconText: "\uDB81\uDC15"   // md-plus
           accent: root.accent
-          foreground: Color.background
+          foreground: Commons.Color.background
           fontFamily: root.fontFamily
           fontSize: Style.font.bodySmall
           onClicked: root.commit()
@@ -527,8 +528,8 @@ Item {
 
     property string text: ""
     property string iconText: ""
-    property color accent: Color.accent
-    property color foreground: Color.background
+    property color accent: Commons.Color.accent
+    property color foreground: Commons.Color.background
     property string fontFamily: Style.font.family
     property int fontSize: Style.font.bodySmall
 
@@ -613,7 +614,7 @@ Item {
     property string glyphText: ""
     property color accentColor: "#7aa2f7"
     property bool active: false
-    property color foreground: Color.foreground
+    property color foreground: Commons.Color.foreground
     property string fontFamily: Style.font.family
 
     signal chosen(string value)
@@ -681,8 +682,8 @@ Item {
     property string labelText: ""
     property color dotColor: "#888888"
     property bool active: false
-    property color foreground: Color.foreground
-    property color accent: Color.accent
+    property color foreground: Commons.Color.foreground
+    property color accent: Commons.Color.accent
     property string fontFamily: Style.font.family
 
     signal chosen(string value)
@@ -750,7 +751,7 @@ Item {
     id: sb
 
     property string text: ""
-    property color foreground: Color.foreground
+    property color foreground: Commons.Color.foreground
     property color dimColor: Qt.darker(foreground, 1.5)
     property string fontFamily: Style.font.family
 
